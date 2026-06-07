@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رستوران الیت - خدمات آنلاین غذا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>رستوران الیت</p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <i class="fas fa-utensils"></i>
+                <span>الیت</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link active">خانه</a>
+                <a href="foods.html" class="nav-link">منو</a>
+                <a href="orders.html" class="nav-link">سفارش‌ها</a>
+                <a href="history.html" class="nav-link">تاریخچه</a>
+            </div>
+            <div class="navbar-icons">
+                <button class="icon-btn search-btn" title="جستجو"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" id="themeToggle" title="تغییر تم"><i class="fas fa-moon"></i></button>
+                <a href="profile.html" class="icon-btn" title="پروفایل"><i class="fas fa-user-circle"></i></a>
+                <a href="cart.html" class="icon-btn cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item active"><i class="fas fa-home"></i><span>خانه</span></a>
+        <a href="foods.html" class="mobile-nav-item"><i class="fas fa-utensils"></i><span>منو</span></a>
+        <a href="orders.html" class="mobile-nav-item"><i class="fas fa-receipt"></i><span>سفارش‌ها</span></a>
+        <a href="cart.html" class="mobile-nav-item"><i class="fas fa-shopping-cart"></i><span>سبد</span><span class="mobile-badge" id="mobileBadge">0</span></a>
+        <a href="profile.html" class="mobile-nav-item"><i class="fas fa-user"></i><span>حساب</span></a>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>خوش‌آمدید به رستوران الیت</h1>
+                <p>بهترین غذاهای فارسی و جهانی را در هر لحظه ببرید</p>
+                <button class="btn btn-primary" onclick="window.location.href='foods.html'">
+                    شروع سفارش
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            <div class="hero-image"><div class="hero-placeholder"><i class="fas fa-utensils" style="font-size: 80px;"></i></div></div>
+        </section>
+
+        <section class="welcome-section">
+            <div class="user-greeting">
+                <h2>سلام، <span id="userName">میهمان</span> 👋</h2>
+                <p id="greetingMessage"></p>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                <h3>تحویل سریع</h3>
+                <p>در کمتر از 30 دقیقه</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h3>محفوظ و ایمن</h3>
+                <p>پرداخت ایمن و محفوظ</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>کیفیت عالی</h3>
+                <p>غذاهای تازه و خوشمزه</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>پشتیبانی 24/7</h3>
+                <p>همیشه برای کمک شما</p>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>دسته‌بندی‌ها</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='foods.html?cat=pizza'">
+                    <div class="category-icon">🍕</div>
+                    <h3>پیتزا</h3>
+                </div>
+                <div class="category-card" onclick="window.location.href='foods.html?cat=burger'">
+                    <div class="category-icon">🍔</div>
+                    <h3>برگر</h3>
+                </div>
+                <div class="category-card" onclick="window.location.href='foods.html?cat=drinks'">
+                    <div class="category-icon">🥤</div>
+                    <h3>نوشیدنی</h3>
+                </div>
+                <div class="category-card" onclick="window.location.href='foods.html?cat=dessert'">
+                    <div class="category-icon">🍰</div>
+                    <h3>دسر</h3>
+                </div>
+                <div class="category-card" onclick="window.location.href='foods.html?cat=traditional'">
+                    <div class="category-icon">🍲</div>
+                    <h3>فارسی</h3>
+                </div>
+                <div class="category-card" onclick="window.location.href='foods.html?cat=fastfood'">
+                    <div class="category-icon">🌮</div>
+                    <h3>فست فود</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="offers-section">
+            <h2>پیشنهادات ویژه</h2>
+            <div class="offers-slider">
+                <div class="offer-card">
+                    <div class="offer-badge">50% تخفیف</div>
+                    <h3>پیتزا های سخت‌دل</h3>
+                    <p>تمام پیتزاها با تخفیف ویژه</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">رایگان</div>
+                    <h3>تحویل رایگان</h3>
+                    <p>برای سفارش‌های بالای 200,000 تومان</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">جدید</div>
+                    <h3>منو جدید</h3>
+                    <p>غذاهای جدید و تازه امتحان کنید</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <h2>محبوب‌ترین غذاها</h2>
+            <div class="foods-grid" id="featuredFoods"></div>
+        </section>
+
+        <section class="cta-section">
+            <h2>آماده سفارش هستید؟</h2>
+            <p>اکنون وارد منو کامل شوید و غذای دلخواه خود را انتخاب کنید</p>
+            <button class="btn btn-primary" onclick="window.location.href='foods.html'">
+                مشاهده تمام غذاها
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>درباره ما</h4>
+                <p>رستوران الیت بهترین گزینه برای سفارش غذا آنلاین</p>
+            </div>
+            <div class="footer-section">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="foods.html">منو</a></li>
+                    <li><a href="orders.html">سفارش‌ها</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تماس با ما</h4>
+                <p>تلفن: 021-12345678</p>
+                <p>ایمیل: info@elite.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 رستوران الیت. تمام حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

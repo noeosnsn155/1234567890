@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل - رستوران الیت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader"><div class="loader-spinner"></div><p>رستوران الیت</p></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo"><i class="fas fa-utensils"></i><span>الیت</span></div>
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link">خانه</a>
+                <a href="foods.html" class="nav-link">منو</a>
+                <a href="orders.html" class="nav-link">سفارش‌ها</a>
+                <a href="history.html" class="nav-link">تاریخچه</a>
+            </div>
+            <div class="navbar-icons">
+                <button class="icon-btn search-btn" title="جستجو"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" id="themeToggle" title="تغییر تم"><i class="fas fa-moon"></i></button>
+                <a href="profile.html" class="icon-btn active" title="پروفایل"><i class="fas fa-user-circle"></i></a>
+                <a href="cart.html" class="icon-btn cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge">0</span></a>
+            </div>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item"><i class="fas fa-home"></i><span>خانه</span></a>
+        <a href="foods.html" class="mobile-nav-item"><i class="fas fa-utensils"></i><span>منو</span></a>
+        <a href="orders.html" class="mobile-nav-item"><i class="fas fa-receipt"></i><span>سفارش‌ها</span></a>
+        <a href="cart.html" class="mobile-nav-item"><i class="fas fa-shopping-cart"></i><span>سبد</span><span class="mobile-badge" id="mobileBadge">0</span></a>
+        <a href="profile.html" class="mobile-nav-item active"><i class="fas fa-user"></i><span>حساب</span></a>
+    </nav>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <aside class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="profileAvatar"><i class="fas fa-user"></i></div>
+                    <h2 id="profileName">نام کاربر</h2>
+                    <p id="profileEmailDisplay">email@example.com</p>
+                </div>
+
+                <nav class="profile-menu">
+                    <button class="profile-menu-item active" data-tab="info">
+                        <i class="fas fa-user"></i>
+                        <span>اطلاعات شخصی</span>
+                    </button>
+                    <button class="profile-menu-item" data-tab="addresses">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>آدرس‌های ذخیره شده</span>
+                    </button>
+                    <button class="profile-menu-item" data-tab="favorites">
+                        <i class="fas fa-heart"></i>
+                        <span>علاقه‌مندی‌ها</span>
+                    </button>
+                    <button class="profile-menu-item" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>تنظیمات</span>
+                    </button>
+                </nav>
+
+                <button id="logoutBtn" class="btn btn-danger btn-large"><i class="fas fa-sign-out-alt"></i>خروج</button>
+            </aside>
+
+            <div class="profile-content">
+                <div class="profile-tab active" data-tab="info">
+                    <h2>اطلاعات شخصی</h2>
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">نام</label>
+                                <input type="text" id="firstName" placeholder="نام">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">نام‌خانوادگی</label>
+                                <input type="text" id="lastName" placeholder="نام‌خانوادگی">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">ایمیل</label>
+                            <input type="email" id="profileEmail" placeholder="ایمیل">
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone">شماره تلفن</label>
+                            <input type="tel" id="profilePhone" placeholder="شماره تلفن">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">تاریخ تولد</label>
+                            <input type="date" id="birthDate">
+                        </div>
+                        <h3>تغییر رمز عبور</h3>
+                        <div class="form-group">
+                            <label for="currentPassword">رمز عبور فعلی</label>
+                            <input type="password" id="currentPassword" placeholder="رمز عبور فعلی">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">رمز عبور جدید</label>
+                            <input type="password" id="newPassword" placeholder="رمز عبور جدید">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">تأیید رمز عبور</label>
+                            <input type="password" id="confirmNewPassword" placeholder="تأیید رمز عبور">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i>ذخیره تغییرات</button>
+                    </form>
+                </div>
+
+                <div class="profile-tab" data-tab="addresses">
+                    <h2>آدرس‌های ذخیره شده</h2>
+                    <div id="addressesList" class="addresses-list"></div>
+                    <button id="addAddressBtn" class="btn btn-secondary"><i class="fas fa-plus"></i>اضافه کردن آدرس جدید</button>
+                </div>
+
+                <div class="profile-tab" data-tab="favorites">
+                    <h2>علاقه‌مندی‌ها</h2>
+                    <div id="favoritesList" class="foods-grid"></div>
+                    <div id="noFavorites" class="empty-state" style="display: none;">
+                        <i class="fas fa-heart"></i>
+                        <h3>هنوز علاقه‌مندی‌ای اضافه نکردید</h3>
+                        <p>غذاهای دلخواه خود را ذخیره کنید</p>
+                    </div>
+                </div>
+
+                <div class="profile-tab" data-tab="settings">
+                    <h2>تنظیمات</h2>
+                    <div class="settings-group">
+                        <h3>اطلاعات</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="emailNotif" checked>
+                            <span>دریافت ایمیل اطلاعات سفارش</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="smsNotif" checked>
+                            <span>دریافت پیام‌های کوتاه</span>
+                        </label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>نمایش</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span>حالت تاریک</span>
+                        </label>
+                    </div>
+                    <div class="settings-group danger">
+                        <h3>خطرناک</h3>
+                        <button id="deleteAccountBtn" class="btn btn-danger"><i class="fas fa-trash"></i>حذف حساب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="addAddressModal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="closeAddAddressModal()"><i class="fas fa-times"></i></button>
+            <h2>اضافه کردن آدرس جدید</h2>
+            <form id="addAddressForm" class="profile-form">
+                <div class="form-group">
+                    <label for="addressTitle">عنوان</label>
+                    <input type="text" id="addressTitle" placeholder="خانه، دفتر، etc">
+                </div>
+                <div class="form-group">
+                    <label for="addressFull">آدرس کامل</label>
+                    <textarea id="addressFull" placeholder="آدرس کامل" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="addressCity">شهر</label>
+                        <input type="text" id="addressCity" placeholder="شهر">
+                    </div>
+                    <div class="form-group">
+                        <label for="addressPostal">کد پستی</label>
+                        <input type="text" id="addressPostal" placeholder="کد پستی">
+                    </div>
+                </div>
+                <label class="checkbox">
+                    <input type="checkbox" id="addressDefault">
+                    <span>به عنوان آدرس پیش‌فرض استفاده کن</span>
+                </label>
+                <button type="submit" class="btn btn-primary btn-large">ذخیره آدرس</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>درباره ما</h4>
+                <p>رستوران الیت بهترین گزینه برای سفارش غذا آنلاین</p>
+            </div>
+            <div class="footer-section">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="foods.html">منو</a></li>
+                    <li><a href="orders.html">سفارش‌ها</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تماس با ما</h4>
+                <p>تلفن: 021-12345678</p>
+                <p>ایمیل: info@elite.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 رستوران الیت. تمام حقوق محفوظ است.</p></div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
